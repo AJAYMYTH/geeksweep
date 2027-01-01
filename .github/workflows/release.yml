@@ -57,7 +57,7 @@ jobs:
           ./packaging/build-tarball.sh "$VER" artifacts
           ./packaging/build-deb.sh "$VER" artifacts
           ls -lh artifacts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: deb-tar-wheel
           path: artifacts/*
@@ -78,7 +78,7 @@ jobs:
           mkdir -p artifacts
           ./packaging/build-rpm.sh "${{ needs.version.outputs.version }}" artifacts
           ls -lh artifacts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fedora-rpm
           path: artifacts/*.rpm
@@ -113,7 +113,7 @@ jobs:
           su - builder -c "cd /home/builder/pkg && makepkg -d --noconfirm"
           cp /home/builder/pkg/*.pkg.tar.zst artifacts/
           ls -lh artifacts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: arch-pkg
           path: artifacts/*.pkg.tar.zst
@@ -138,7 +138,7 @@ jobs:
           mkdir -p artifacts
           ./packaging/build-appimage.sh "${{ needs.version.outputs.version }}" artifacts
           ls -lh artifacts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux-appimage
           path: artifacts/*.AppImage
