@@ -22,7 +22,7 @@ jobs:
       version: ${{ steps.get_ver.outputs.version }}
       tag: ${{ steps.get_ver.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: get_ver
         run: |
           if [[ "${{ github.event_name }}" == "workflow_dispatch" && -n "${{ inputs.tag }}" ]]; then
@@ -43,7 +43,7 @@ jobs:
     needs: version
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -71,7 +71,7 @@ jobs:
     steps:
       - name: Install RPM build tools
         run: dnf install -y rpm-build bash tar gzip findutils git-core
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build RPM packages
         run: |
           chmod +x packaging/*.sh install-desktop.sh
@@ -92,7 +92,7 @@ jobs:
     steps:
       - name: Install Arch build tools
         run: pacman -Syu --noconfirm --needed base-devel git tar gzip
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build Arch package
         run: |
           VER="${{ needs.version.outputs.version }}"
@@ -123,7 +123,7 @@ jobs:
     needs: version
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
