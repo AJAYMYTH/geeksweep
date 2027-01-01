@@ -1,0 +1,42 @@
+# Maintainer: AJAYMYTH <javaliajayakumar8574@gmail.com>
+pkgname=geeksweep
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Application uninstaller and leftover cleaner for Linux (inspired by Geek Uninstaller)"
+arch=('any')
+url="https://github.com/AJAYMYTH/geeksweep"
+license=('MIT')
+depends=('python' 'pyside6' 'glib2' 'xdg-utils')
+optdepends=(
+  'flatpak: manage Flatpak apps and runtimes'
+  'polkit: privilege escalation for RPM/DNF5 removals'
+)
+source=("geeksweep-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  cd "${srcdir}/geeksweep-${pkgver}"
+
+  install -dm755 "${pkgdir}/usr/lib/geeksweep/assets"
+  install -dm755 "${pkgdir}/usr/bin"
+  install -dm755 "${pkgdir}/usr/share/applications"
+  install -dm755 "${pkgdir}/usr/share/icons/hicolor/scalable/apps"
+  install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
+  install -dm755 "${pkgdir}/usr/share/doc/${pkgname}"
+
+  cp -r geeksweep "${pkgdir}/usr/lib/geeksweep/"
+  find "${pkgdir}/usr/lib/geeksweep" -type d -name "__pycache__" -exec rm -rf {} +
+  install -m644 assets/geeksweep.svg "${pkgdir}/usr/lib/geeksweep/assets/geeksweep.svg"
+  install -m644 assets/geeksweep.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/geeksweep.svg"
+  install -m644 packaging/geeksweep.desktop "${pkgdir}/usr/share/applications/geeksweep.desktop"
+  install -m644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -m644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+
+  cat > "${pkgdir}/usr/bin/geeksweep" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+export PYTHONPATH="/usr/lib/geeksweep${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m geeksweep "$@"
+EOF
+  chmod 0755 "${pkgdir}/usr/bin/geeksweep"
+}

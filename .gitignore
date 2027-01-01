@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+.Python
+build/
+dist/
+wheels/
+.venv/
+venv/
+env/
+
+# Packaging outputs
+*.deb
+*.rpm
+*.AppImage
+*.pkg.tar.zst
+*.tar.gz
+*.whl
+*.spec.bak
+AppDir/
+packaging/out/
+SHA256SUMS.txt
+
+# Testing / tools
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=GeekSweep
+GenericName=Application Uninstaller
+Comment=Uninstall Fedora RPM/DNF5, Flatpak, and AppImage apps and clean leftover user files
+Exec=geeksweep
+Icon=geeksweep
+Terminal=false
+Categories=System;Utility;PackageManager;
+Keywords=uninstall;remove;clean;leftovers;dnf;flatpak;rpm;appimage;
+StartupWMClass=GeekSweep

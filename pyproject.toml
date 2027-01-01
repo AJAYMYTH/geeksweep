@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geeksweep"
+version = "0.1.0"
+description = "Geek Uninstaller-style application manager and leftover cleaner for Fedora Linux"
+requires-python = ">=3.10"
+authors = [{ name = "GeekSweep" }]
+
+[project.scripts]
+geeksweep = "geeksweep.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["geeksweep*"]

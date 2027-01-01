@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="bristle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#bg)"/>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="none" stroke="#93c5fd" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Stylized box representing package -->
+  <path d="M28 54 L64 36 L100 54 L100 84 L64 102 L28 84 Z" fill="#0f172a" fill-opacity="0.24"/>
+  <path d="M32 52 L64 36 L96 52 L64 68 Z" fill="#e2e8f0" fill-opacity="0.92"/>
+  <path d="M32 52 L64 68 L64 98 L32 82 Z" fill="#cbd5e1" fill-opacity="0.9"/>
+  <path d="M96 52 L64 68 L64 98 L96 82 Z" fill="#94a3b8" fill-opacity="0.9"/>
+  <!-- Sweep broom slash -->
+  <g transform="rotate(-32 76 58)">
+    <rect x="72" y="14" width="9" height="44" rx="4.5" fill="url(#handle)"/>
+    <rect x="64" y="54" width="25" height="9" rx="3" fill="#475569"/>
+    <path d="M62 63 L91 63 L97 86 C97 88 95 90 93 90 L60 90 C58 90 56 88 56 86 Z" fill="url(#bristle)"/>
+    <line x1="68" y1="65" x2="66" y2="87" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+    <line x1="76.5" y1="65" x2="76.5" y2="87" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+    <line x1="85" y1="65" x2="87" y2="87" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- Sparkles -->
+  <path d="M31 28 L33 34 L39 36 L33 38 L31 44 L29 38 L23 36 L29 34 Z" fill="#fef08a"/>
+  <path d="M101 88 L102.5 92 L106.5 93.5 L102.5 95 L101 99 L99.5 95 L95.5 93.5 L99.5 92 Z" fill="#fef08a"/>
+</svg>
